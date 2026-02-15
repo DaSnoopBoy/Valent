@@ -1,0 +1,121 @@
+:root{
+    --day-bg:#fdf6f9;
+    --night-bg:#111827;
+    --text-day:#333;
+    --text-night:#fff;
+}
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Georgia, serif;
+    background:var(--day-bg);
+    transition:1s;
+}
+
+body.night{
+    background:var(--night-bg);
+}
+
+#background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* Contenedor centrado */
+.container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.message{
+    text-align:center;
+    max-width:500px;
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.4);
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    transition:1s;
+}
+
+body.night .message{
+    background:rgba(255,255,255,0.05);
+    color:var(--text-night);
+}
+
+.message p{
+    margin:10px 0;
+    font-size:20px;
+}
+
+/* Snoopy */
+.snoopy{
+    width:250px;
+    margin-top:15px;
+}
+
+/* Botón modo */
+.mode-btn{
+    position:absolute;
+    top:20px;
+    right:20px;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    padding:8px 12px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* Corazones flotantes */
+.heart{
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:#ff4d6d;
+    transform:rotate(-45deg);
+    animation:float 8s linear infinite;
+    opacity:0.7;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:inherit;
+    border-radius:50%;
+}
+
+.heart::before{ top:-50%; }
+.heart::after{ left:50%; }
+
+@keyframes float{
+    0%{ transform:translateY(0) rotate(-45deg); opacity:0;}
+    20%{opacity:1;}
+    100%{ transform:translateY(-100vh) rotate(45deg); opacity:0;}
+}
+
+/* 📱 móvil */
+@media(max-width:600px){
+    .message{
+        width:85%;
+        font-size:16px;
+    }
+
+    .message p{
+        font-size:17px;
+    }
+
+    .snoopy{
+        width:60px;
+    }
+}
